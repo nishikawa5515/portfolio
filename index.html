@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>櫻井 丈太郎 | Jotaro Sakurai — Portfolio</title>
+  <meta name="description" content="長岡工業高等専門学校 電子制御工学科 櫻井丈太郎のポートフォリオ。自宅サーバーの構築・運用（Proxmox VE / ZFS / 10GbE）や、DCON2027作品「ユキミル」の開発など、つくって終わりではなく運用し改善し続ける取り組みを紹介しています。">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- OGP / 【公開前確認】og:url と og:image は仮値のため、正式公開前に必ず差し替えてください -->
+  <meta property="og:title" content="櫻井 丈太郎 | Jotaro Sakurai — Portfolio">
+  <meta property="og:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバーの構築・運用やDCON2027「ユキミル」の開発記録。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <!-- 【公開前差し替え必須】og:url は仮値（https://example.com/）です。正式な公開ドメインの絶対URLへ差し替えてください -->
+  <meta property="og:url" content="https://example.com/">
+  <!-- 【公開前差し替え必須】og:image は仮のSVGパスです。正式公開前にPNG画像（1200x630推奨）へ差し替え、公開ドメイン付きの絶対URLへ更新してください -->
+  <meta property="og:image" content="assets/og-placeholder.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="櫻井 丈太郎 | Jotaro Sakurai — Portfolio">
+  <meta name="twitter:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバー運用と雪国の課題解決プロジェクトの記録。">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="#top">Jotaro Sakurai</a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="メニューを開く"
+      >
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#homelab">HomeLab</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="container">
+        <div class="hero-identity">
+          <h1 id="hero-name" class="hero-name">
+            <span class="name-ja">櫻井 丈太郎</span>
+            <span class="name-en">Jotaro Sakurai</span>
+          </h1>
+          <p class="hero-role">Infrastructure / HomeLab / Embedded Systems</p>
+        </div>
+
+        <p class="hero-message">
+          つくるだけで終わらせず、<br>
+          運用し、直し、改善し続ける。
+        </p>
+
+        <p class="hero-lead">
+          長岡工業高等専門学校で電子制御工学を学びながら、
+          自宅サーバーの構築・運用と、
+          雪国の課題を技術で解決するプロジェクトに取り組んでいます。
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Projectsを見る</a>
+          <a class="button button-secondary" href="#homelab">HomeLabを見る</a>
+          <!-- 正式なGitHubプロフィールURLが確定したら、hrefを正式URLへ差し替えて以下のコメントアウトを解除し復元してください
+          <a class="button button-ghost" href="#">GitHub</a>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="heading-about">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">01 / Profile</p>
+          <h2 id="heading-about" class="section-title">About</h2>
+        </header>
+
+        <div class="about-layout">
+          <div class="about-body prose">
+            <p class="affiliation">長岡工業高等専門学校 電子制御工学科</p>
+            <p>
+              中学3年生頃から自宅サーバーの運用を始め、現在まで環境を見直しながら続けています。
+              普段から構築だけで終わらせず、監視や保守、バックアップ、障害時の復旧まで一連の運用を扱うことを意識しています。
+              複数人が利用するサービスを運用した経験もあり、止めずに維持することの難しさや事前の備えの大切さを学びました。
+            </p>
+            <p>
+              学校で学んでいる電子制御工学と自宅環境での運用経験を活かし、
+              現場の課題をきちんと理解したうえで、実際に使い続けられる仕組みを作っていきたいと考えています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="heading-projects">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">02 / Selected Work</p>
+          <h2 id="heading-projects" class="section-title">Projects</h2>
+        </header>
+
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-category">DCON2027</span>
+                <span class="project-role">担当：チームリーダー</span>
+              </div>
+              <h3 class="project-title">ユキミル</h3>
+              <p class="project-description">
+                屋根雪の状態と気象情報を基に、将来の積雪や荷重を予測し、
+                危険な単独除雪を減らすための相談判断を支援する除雪事故予防支援システムです。
+              </p>
+
+              <div class="project-detail-group">
+                <h4 class="detail-heading">主な取り組み</h4>
+                <ul class="bullet-list">
+                  <li>企画立案</li>
+                  <li>チーム進行管理</li>
+                  <li>一般住宅を想定した模擬屋根の設計</li>
+                  <li>試作計画の策定</li>
+                  <li>センサー構成および予測システムの検討</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="project-media">
+              <div class="media-frame media-wide">
+                <img
+                  src="assets/yukimiru-placeholder.svg"
+                  alt="DCON2027「ユキミル」プロジェクト画像用プレースホルダー"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                >
+              </div>
+            </figure>
+          </article>
+
+          <article class="project-item">
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-category">Infrastructure</span>
+                <span class="project-role">個人運用・継続改善</span>
+              </div>
+              <h3 class="project-title">HomeLab</h3>
+              <p class="project-description">
+                Proxmox VE、ZFS、10GbEを中心に、構築、監視、バックアップ、障害対応、
+                復旧試験まで継続的に行っている自宅サーバー環境です。
+                運用を通じて得られた知見を記録し、再現性のある保守手順の整備に取り組んでいます。
+              </p>
+
+              <div class="project-detail-group">
+                <h4 class="detail-heading">主な技術要素</h4>
+                <ul class="tag-list" aria-label="HomeLabの技術キーワード">
+                  <li>Proxmox VE</li>
+                  <li>Linux</li>
+                  <li>ZFS RAIDZ2</li>
+                  <li>10GbE</li>
+                  <li>Docker</li>
+                  <li>Tailscale</li>
+                  <li>Uptime Kuma</li>
+                  <li>Backup and Recovery</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="project-media">
+              <div class="media-frame media-wide">
+                <img
+                  src="assets/homelab-placeholder.svg"
+                  alt="自宅サーバー環境（HomeLab）画像用プレースホルダー"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                >
+              </div>
+            </figure>
+          </article>
+
+          <article class="project-item project-item-text-only">
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-category">Community</span>
+                <span class="project-role">継続活動</span>
+              </div>
+              <h3 class="project-title">Community Activities</h3>
+              <p class="project-description">
+                技術イベントやコミュニティ活動を通じて、
+                技術を学ぶだけでなく、人へ伝え、
+                継続できる場づくりにも取り組んでいます。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="homelab" aria-labelledby="heading-homelab">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">03 / Operations Mindset</p>
+          <h2 id="heading-homelab" class="section-title">HomeLab</h2>
+          <p class="section-intro">
+            機器を並べること自体を目的とせず、「設計して動かし、状態を把握し、壊れたときに戻せる」
+            という運用サイクルを日常的に回す場として活用しています。
+          </p>
+        </header>
+
+        <div class="pillars-grid">
+          <article class="pillar-item">
+            <p class="pillar-index">01</p>
+            <h3 class="pillar-title">Build</h3>
+            <p class="pillar-summary">
+              仮想化基盤、ストレージ、ネットワークの設計と構築。
+            </p>
+            <p class="pillar-note">
+              用途ごとに役割を整理し、後からの構成変更や保守がしやすい形を意識して基盤を組み立てています。
+            </p>
+          </article>
+
+          <article class="pillar-item">
+            <p class="pillar-index">02</p>
+            <h3 class="pillar-title">Operate</h3>
+            <p class="pillar-summary">
+              監視、バックアップ、アップデート、運用台帳の管理。
+            </p>
+            <p class="pillar-note">
+              稼働状況を継続的に把握し、構成変更や更新履歴を残すことで、属人化を防ぎながら安定した維持を図っています。
+            </p>
+          </article>
+
+          <article class="pillar-item">
+            <p class="pillar-index">03</p>
+            <h3 class="pillar-title">Recover</h3>
+            <p class="pillar-summary">
+              障害の切り分け、復旧、バックアップからの復元確認。
+            </p>
+            <p class="pillar-note">
+              トラブル時の原因確認にとどまらず、バックアップから実際に復元できるかを定期的に検証しています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="heading-skills">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">04 / Technical Stack</p>
+          <h2 id="heading-skills" class="section-title">Skills</h2>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-category">Infrastructure</h3>
+            <ul class="skill-list">
+              <li>Proxmox VE</li>
+              <li>Linux</li>
+              <li>Docker</li>
+              <li>Nginx</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Storage and Network</h3>
+            <ul class="skill-list">
+              <li>ZFS</li>
+              <li>RAIDZ2</li>
+              <li>10GbE</li>
+              <li>Samba</li>
+              <li>Tailscale</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Operations</h3>
+            <ul class="skill-list">
+              <li>Uptime Kuma</li>
+              <li>Backup</li>
+              <li>Recovery Testing</li>
+              <li>Documentation</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-category">Development</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>C</li>
+              <li>Git</li>
+              <li>HTML / CSS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline" aria-labelledby="heading-timeline">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">05 / Activity Log</p>
+          <h2 id="heading-timeline" class="section-title">Timeline</h2>
+        </header>
+
+        <ol class="timeline-list">
+          <li class="timeline-entry">
+            <div class="timeline-year">
+              <time datetime="2026">2026</time>
+            </div>
+            <div class="timeline-body">
+              <ul class="bullet-list">
+                <li>DCON2027「ユキミル」の企画・開発</li>
+                <li>自宅サーバー環境の再構築と運用改善</li>
+                <li>技術イベント・コミュニティ活動</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-entry">
+            <div class="timeline-year">
+              <time datetime="2022">2022</time>
+            </div>
+            <div class="timeline-body">
+              <ul class="bullet-list">
+                <li>動画配信とYouTube活動</li>
+                <li>自宅サーバー運用</li>
+                <li>YouTube登録者数は約5,000人</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-last" id="contact" aria-labelledby="heading-contact">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">06 / Links</p>
+          <h2 id="heading-contact" class="section-title">Contact</h2>
+          <p class="section-intro">
+            現在、公開用の連絡先と活動リンクを準備しています。
+            公開準備が整い次第、GitHub、note、連絡先を掲載します。
+          </p>
+        </header>
+
+        <!--
+          正式なURLおよびメールアドレスが確定したら、以下の contact-list のコメントアウトを解除して復元してください。
+          復元時の差し替え箇所：
+          1. GitHub: href に正式なGitHubプロフィールURL、contact-meta に表示テキストを設定
+          2. note: href に正式なnoteプロフィールURL、contact-meta に表示テキストを設定
+          3. Email: href の mailto: および contact-meta の表示テキストを正式なメールアドレスへ差し替え
+        <ul class="contact-list">
+          <li class="contact-item">
+            <a class="contact-link" href="#">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-meta">正式なGitHub URLを設定</span>
+            </a>
+          </li>
+          <li class="contact-item">
+            <a class="contact-link" href="#">
+              <span class="contact-label">note</span>
+              <span class="contact-meta">正式なnote URLを設定</span>
+            </a>
+          </li>
+          <li class="contact-item">
+            <a class="contact-link" href="mailto:contact@example.com">
+              <span class="contact-label">Email</span>
+              <span class="contact-meta">contact@example.com</span>
+            </a>
+          </li>
+        </ul>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <!-- Cloudflare Tunnelで公開できた後は、以下の文章へ戻してください：
+           This website is self-hosted on a private Proxmox VE environment and published through Cloudflare Tunnel. -->
+      <p class="footer-hosting">
+        This website is being prepared for self-hosting on a private Proxmox VE environment.
+      </p>
+      <div class="footer-meta">
+        <p class="footer-copy">&copy; 2026 Jotaro Sakurai</p>
+        <p class="footer-updated">Last updated: December 2026</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

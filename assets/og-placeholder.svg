@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Jotaro Sakurai Portfolio OGP</title>
+  <desc id="og-desc">櫻井丈太郎 ポートフォリオサイト OGP用プレースホルダー画像</desc>
+  <rect width="1200" height="630" fill="#faf9f6"/>
+  <rect x="44" y="44" width="1112" height="542" rx="8" fill="none" stroke="#ded9ce" stroke-width="2"/>
+  <line x1="104" y1="92" x2="214" y2="92" stroke="#1d3b5c" stroke-width="4"/>
+
+  <text x="104" y="138" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600" letter-spacing="2" fill="#1d3b5c">PORTFOLIO</text>
+
+  <text x="104" y="232" font-family="Hiragino Kaku Gothic ProN, Hiragino Sans, Yu Gothic, sans-serif" font-size="60" font-weight="700" fill="#1c1e21">櫻井 丈太郎</text>
+  <text x="104" y="278" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="1.5" fill="#565d68">Jotaro Sakurai</text>
+
+  <text x="104" y="342" font-family="Menlo, Consolas, monospace" font-size="20" fill="#1d3b5c">Infrastructure / HomeLab / Embedded Systems</text>
+
+  <line x1="104" y1="384" x2="1096" y2="384" stroke="#ded9ce" stroke-width="1.5"/>
+
+  <text x="104" y="448" font-family="Hiragino Kaku Gothic ProN, Hiragino Sans, Yu Gothic, sans-serif" font-size="30" font-weight="600" fill="#1c1e21">つくるだけで終わらせず、運用し、直し、改善し続ける。</text>
+
+  <text x="104" y="534" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-size="18" fill="#565d68">長岡工業高等専門学校 電子制御工学科</text>
+  <text x="1096" y="534" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="16" fill="#7a808a">1200 x 630 OGP PLACEHOLDER</text>
+</svg>
