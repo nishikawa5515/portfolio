@@ -6,8 +6,8 @@
   <title>櫻井 丈太郎 | Jotaro Sakurai — Portfolio</title>
   <meta name="description" content="長岡工業高等専門学校 電子制御工学科 櫻井丈太郎（にしかわ）のポートフォリオ。自宅サーバー（Proxmox VE / ZFS / 10GbE）の継続運用や、DCON2027に向けて開発中の除雪事故予防支援システム「ユキミル」などを紹介しています。">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fffafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171315" media="(prefers-color-scheme: dark)">
 
   <link rel="canonical" href="https://nishikawa5515.dev/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -35,7 +35,10 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="#top">Jotaro Sakurai</a>
+      <a class="site-brand" href="#top">
+        <img class="brand-icon" src="assets/favicon.png" alt="" width="24" height="24">
+        <span>Jotaro Sakurai</span>
+      </a>
 
       <button
         type="button"
@@ -68,10 +71,19 @@
     <section class="hero" aria-labelledby="hero-name">
       <div class="container">
         <div class="hero-identity">
-          <h1 id="hero-name" class="hero-name">
-            <span class="name-ja">櫻井 丈太郎</span>
-            <span class="name-en">Jotaro Sakurai</span>
-          </h1>
+          <div class="hero-profile">
+            <img
+              class="hero-avatar"
+              src="assets/favicon.png"
+              alt="にしかわのアイコン"
+              width="72"
+              height="72"
+            >
+            <h1 id="hero-name" class="hero-name">
+              <span class="name-ja">櫻井 丈太郎</span>
+              <span class="name-en">Jotaro Sakurai / にしかわ</span>
+            </h1>
+          </div>
           <p class="hero-role">Electronic Control Engineering / HomeLab Operations / Snow Country Solutions</p>
         </div>
 
