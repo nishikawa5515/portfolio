@@ -51,8 +51,8 @@
       content="https://nishikawa5515.dev/assets/og.png"
     />
 
-    <link rel="stylesheet" href="style.css?v=20261210b" />
-    <script src="script.js?v=20261210b" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261210c" />
+    <script src="script.js?v=20261210c" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -70,20 +70,32 @@
           <span>にしかわ</span>
         </a>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="メニューを開く"
-        >
-          <span class="menu-toggle-label">Menu</span>
-          <span class="menu-toggle-icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
-        </button>
+        <div class="header-controls">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="カラーテーマを切り替える"
+          >
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">Dark</span>
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="メニューを開く"
+          >
+            <span class="menu-toggle-label">Menu</span>
+            <span class="menu-toggle-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
 
         <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
           <ul class="nav-list">
@@ -202,7 +214,7 @@
               <div class="project-content">
                 <div class="project-meta">
                   <span class="project-category">DCON2027</span>
-                  <span class="project-role">進行中のチームー</span>
+                  <span class="project-role">進行中のチーム</span>
                 </div>
                 <h3 class="project-title">ユキミル</h3>
                 <p class="project-description">
@@ -323,9 +335,9 @@
                 </div>
                 <h3 class="project-title">Community Activities</h3>
                 <p class="project-description">
-                  JTUGでデータ分析まわりを学んだり、総会やイベントのお手伝いをしたりしています。
-                  高専外のイベントやカンファレンスにもたまに顔を出して、知らないことを教えてもらったり、
-                  自分たちの取り組みを話したりしながら、ゆるく交流を続けています。
+                  Japan Tableau User
+                  Group（JTUG）にサポーターとして参加し、年次総会（2026年12月開催）の企画・運営チームでテーマ決めや会場選定、登壇ゲストの招待などを社会人の方々と一緒に担当しました。
+                  そのほか高専カンファレンスや各地の高専祭などにも足を運びながら、知らないことを教えてもらったり、ゆるく交流したりしています。
                 </p>
               </div>
             </article>
@@ -346,16 +358,16 @@
 
           <div class="skills-grid">
             <article class="skill-card">
-              <h3 class="skill-category">Linux / Debian</h3>
+              <h3 class="skill-category">Linux / Ubuntu / Debian</h3>
               <p class="skill-desc">
-                自宅サーバーのOSとして普段づかいしています。調子が悪くなったらログを追ったり、メモリ不良を切り分けたり、気合いでOSを入れ直したりしています。
+                自宅サーバーやゲストVMのOSとして普段づかいしています。調子が悪くなったらログを追ったり、メモリ不良を切り分けたり、気合いでOSを入れ直したりしています。
               </p>
             </article>
 
             <article class="skill-card">
               <h3 class="skill-category">Proxmox VE / LXC / VM / ZFS</h3>
               <p class="skill-desc">
-                自宅サーバーでコンテナやVMを分けて動かしています。ライブマイグレーションを試したり、ZFSでバックアップを取って壊しても戻せるようにしたりしています。
+                自宅サーバーを2台体制にしてコンテナやVMを分けて動かしています。ライブマイグレーションを試したり、ZFSでバックアップを取って壊しても戻せるようにしたりしています。
               </p>
             </article>
 
@@ -378,21 +390,30 @@
             <article class="skill-card">
               <h3 class="skill-category">Git / GitHub Actions</h3>
               <p class="skill-desc">
-                変更履歴を残すのに使っています。このサイトも push すると自動でチェックが通って反映される仕組みにしてみました。
+                変更履歴を残すのに使っています。このサイトも push
+                すると自動でチェックが通って反映される仕組みにしてみました。
               </p>
             </article>
 
             <article class="skill-card">
               <h3 class="skill-category">HTML / CSS / JavaScript / Nginx</h3>
               <p class="skill-desc">
-                フレームワークなしの素朴な静的サイトを書いたり、Nginx で配信する設定を触ったりしています。フロント側も少しずつ勉強中です。
+                フレームワークなしの素朴な静的サイトを書いたり、Nginx
+                で配信する設定を触ったりしています。フロント側も少しずつ勉強中です。
+              </p>
+            </article>
+
+            <article class="skill-card">
+              <h3 class="skill-category">Data Science &amp; Engineering</h3>
+              <p class="skill-desc">
+                東京大学GCIの受講やデータ分析コンペ、高専で学んでいる微分積分・線形代数・物理・信号処理・制御工学など、工学とデータまわりの基礎をぼちぼち積み上げています。
               </p>
             </article>
 
             <article class="skill-card">
               <h3 class="skill-category">Project Coordination</h3>
               <p class="skill-desc">
-                DCON2027「ユキミル」で企画や進行まわり、ときどきハードや交渉、だいたい雑用まで担当しています。みんなでうまく進められるように調整中です。
+                DCON2027「ユキミル」でリーダーとして、メンバーが動きやすい環境づくりやタスク調整、外部の有識者への相談・交渉、だいたい雑用まで担当しています。
               </p>
             </article>
           </div>
@@ -408,36 +429,129 @@
           <header class="section-header">
             <p class="section-eyebrow">04 / Activity Log</p>
             <h2 id="heading-timeline" class="section-title">Timeline</h2>
+            <p class="section-intro">年度をタップすると詳細が開きます。</p>
           </header>
 
           <ol class="timeline-list">
             <li class="timeline-entry">
-              <div class="timeline-year">
-                <time datetime="2026">2026</time>
-              </div>
-              <div class="timeline-body">
-                <ul class="bullet-list">
-                  <li>DCON2027「ユキミル」の企画・試作をぼちぼち推進中</li>
-                  <li>
-                    自宅サーバーを冗長化・UPS導入などで大幅に強化し、このサイトを公開
-                  </li>
-                  <li>
-                    JTUGや高専外のイベントに参加したり、資格勉強をちまちま進めたり
-                  </li>
-                </ul>
-              </div>
+              <details class="timeline-accordion">
+                <summary class="timeline-summary">
+                  <time class="timeline-year" datetime="2026">2026</time>
+                  <span class="timeline-summary-title"
+                    >DCON2027・自宅サーバー強化・JTUG総会運営</span
+                  >
+                  <span class="timeline-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="timeline-body">
+                  <ul class="bullet-list">
+                    <li>
+                      DCON2027「ユキミル」のリーダーとして企画・試作をぼちぼち推進中（DCON2026も会場観戦）
+                    </li>
+                    <li>
+                      自宅サーバーをProxmox
+                      VE＋UPSの2台体制に強化し、このサイトを公開
+                    </li>
+                    <li>
+                      JTUG2026総会（12月開催）の企画・運営メンバーとして活動、さくらのAIハッカソン「AI活用賞」受賞
+                    </li>
+                    <li>
+                      東京大学GCI Summer
+                      Advanced修了、ものづくり実践講座や各地の高専巡り・マリンテックサミットなどに参加
+                    </li>
+                    <li>資格：G検定、日商簿記3級、TOEIC 650</li>
+                  </ul>
+                </div>
+              </details>
             </li>
 
             <li class="timeline-entry">
-              <div class="timeline-year">
-                <time datetime="2022">2022</time>
-              </div>
-              <div class="timeline-body">
-                <ul class="bullet-list">
-                  <li>動画配信とYouTube活動（登録者数は約5,000人）</li>
-                  <li>自宅サーバーの運用を継続</li>
-                </ul>
-              </div>
+              <details class="timeline-accordion">
+                <summary class="timeline-summary">
+                  <time class="timeline-year" datetime="2025">2025</time>
+                  <span class="timeline-summary-title"
+                    >毎月の資格ラッシュ・奨学金・高専イベント遠征</span
+                  >
+                  <span class="timeline-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="timeline-body">
+                  <ul class="bullet-list">
+                    <li>
+                      毎月のように資格を受ける生活に突入（ITパスポート、統計検定3級、基本情報技術者、情報セキュリティマネジメント、応用情報技術者、データサイエンティスト検定、普通自動車免許）
+                    </li>
+                    <li>ユニケージ奨学金に採択</li>
+                    <li>
+                      高専カンファレンスやKOSEN
+                      FES（大阪）、各地の高専祭へ遠征したり、さくらのAIハッカソン・DCON2025観戦に参加
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+
+            <li class="timeline-entry">
+              <details class="timeline-accordion">
+                <summary class="timeline-summary">
+                  <time class="timeline-year" datetime="2024">2024</time>
+                  <span class="timeline-summary-title"
+                    >各地の高専カンファレンス・ひとり旅</span
+                  >
+                  <span class="timeline-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="timeline-body">
+                  <ul class="bullet-list">
+                    <li>
+                      富山・岡山・沖縄・石川などの高専カンファレンスや他高専の学園祭、ロボコン2024観戦など高専外のイベントに足を運び始める
+                    </li>
+                    <li>
+                      各地へのひとり旅や鉄道旅が増え、フットワークがかなり軽くなる
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+
+            <li class="timeline-entry">
+              <details class="timeline-accordion">
+                <summary class="timeline-summary">
+                  <time class="timeline-year" datetime="2023">2023</time>
+                  <span class="timeline-summary-title"
+                    >長岡高専進学・10Gbps回線・鉄道旅</span
+                  >
+                  <span class="timeline-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="timeline-body">
+                  <ul class="bullet-list">
+                    <li>
+                      長岡高専へ進学。10Gbps回線と固定IPv4を引いて自宅サーバー環境をグレードアップ
+                    </li>
+                    <li>
+                      新潟から東京への在来線移動や弾丸旅行など、鉄道旅にハマり始める
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+
+            <li class="timeline-entry">
+              <details class="timeline-accordion">
+                <summary class="timeline-summary">
+                  <time class="timeline-year" datetime="2022">2022</time>
+                  <span class="timeline-summary-title"
+                    >YouTube配信活動・自宅サーバー開始</span
+                  >
+                  <span class="timeline-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="timeline-body">
+                  <ul class="bullet-list">
+                    <li>
+                      中学3年で動画配信とYouTube活動（登録者数は約5,000人）
+                    </li>
+                    <li>
+                      視聴者とMinecraftで遊ぶために自宅サーバーの運用を開始（のちに専用PCを自作）
+                    </li>
+                  </ul>
+                </div>
+              </details>
             </li>
           </ol>
         </div>
@@ -452,15 +566,21 @@
 
           <div class="prose">
             <p>
-              サーバーや開発から離れているときは、ジムで筋トレをしたり、気分転換にドライブやサウナに行ったり、グランツーリスモ7で走ったりしています。気が向いたときに資格の勉強も少しずつ進めています。
+              サーバーや開発から離れているときは、ジムで筋トレをしたり、気分転換にドライブやサウナに行ったり、グランツーリスモ7で走ったりしています。在来線での気ままな鉄道旅や各地の高専巡り、謎解きも好きです。
+            </p>
+            <p>
+              特技は一回行った場所を覚えられることと、寝過ごしです。ちなみに内閣府のYouTubeチャンネルにちらっと映ったことがあります。
             </p>
           </div>
 
           <div class="project-detail-group">
             <ul class="tag-list" aria-label="好きなこと・息抜き">
               <li>筋トレ</li>
-              <li>ドライブ</li>
               <li>サウナ</li>
+              <li>ドライブ</li>
+              <li>鉄道旅</li>
+              <li>高専巡り</li>
+              <li>謎解き</li>
               <li>グランツーリスモ7</li>
               <li>資格勉強</li>
             </ul>
@@ -478,8 +598,7 @@
             <p class="section-eyebrow">06 / Links</p>
             <h2 id="heading-contact" class="section-title">Contact</h2>
             <p class="section-intro">
-              何かありましたらメールでお気軽にどうぞ。書いているコードなどは
-              GitHub に置いています。
+              何かありましたらメールでお気軽にどうぞ。コードや普段のつぶやき、記事などは各種リンクに置いています。
             </p>
           </header>
 
@@ -504,6 +623,30 @@
               >
                 <span class="contact-label">GitHub</span>
                 <span class="contact-meta">github.com/nishikawa5515</span>
+              </a>
+            </li>
+
+            <li class="contact-card">
+              <a
+                class="contact-link"
+                href="https://x.com/nishikawa5515"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-label">X</span>
+                <span class="contact-meta">@nishikawa5515</span>
+              </a>
+            </li>
+
+            <li class="contact-card">
+              <a
+                class="contact-link"
+                href="https://note.com/nishikawa5515"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-label">note</span>
+                <span class="contact-meta">note.com/nishikawa5515</span>
               </a>
             </li>
 

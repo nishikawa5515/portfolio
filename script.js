@@ -7,9 +7,92 @@
 
   const header = document.getElementById("site-header");
   const toggleButton = document.getElementById("menu-toggle");
+  const themeButton = document.getElementById("theme-toggle");
   const nav = document.getElementById("site-nav");
   const mobileQuery = window.matchMedia("(max-width: 767px)");
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const THEME_STORAGE_KEY = "portfolio-theme";
+
+  const readStoredTheme = () => {
+    try {
+      const value = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveStoredTheme = (theme) => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors in private browsing modes
+    }
+  };
+
+  const getActiveTheme = () => {
+    const attr = root.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") {
+      return attr;
+    }
+    return darkQuery.matches ? "dark" : "light";
+  };
+
+  const syncThemeButton = (theme) => {
+    if (!themeButton) {
+      return;
+    }
+    const isDark = theme === "dark";
+    const icon = themeButton.querySelector(".theme-toggle-icon");
+    const label = themeButton.querySelector(".theme-toggle-label");
+    if (icon) {
+      icon.textContent = isDark ? "☀" : "☾";
+    }
+    if (label) {
+      label.textContent = isDark ? "Light" : "Dark";
+    }
+    themeButton.setAttribute("aria-pressed", String(isDark));
+    themeButton.setAttribute(
+      "aria-label",
+      isDark ? "ライトモードに切り替える" : "ダークモードに切り替える"
+    );
+  };
+
+  const applyTheme = (theme, persist) => {
+    root.setAttribute("data-theme", theme);
+    if (persist) {
+      saveStoredTheme(theme);
+    }
+    syncThemeButton(theme);
+  };
+
+  const storedTheme = readStoredTheme();
+  if (storedTheme) {
+    applyTheme(storedTheme, false);
+  } else {
+    syncThemeButton(getActiveTheme());
+  }
+
+  if (themeButton) {
+    themeButton.addEventListener("click", () => {
+      const nextTheme = getActiveTheme() === "dark" ? "light" : "dark";
+      applyTheme(nextTheme, true);
+    });
+  }
+
+  const handleSystemThemeChange = (event) => {
+    if (!readStoredTheme()) {
+      syncThemeButton(event.matches ? "dark" : "light");
+    }
+  };
+
+  if (typeof darkQuery.addEventListener === "function") {
+    darkQuery.addEventListener("change", handleSystemThemeChange);
+  } else if (typeof darkQuery.addListener === "function") {
+    darkQuery.addListener(handleSystemThemeChange);
+  }
 
   if (header && toggleButton && nav) {
     const setMenuState = (isOpen) => {
