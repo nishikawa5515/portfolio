@@ -4,21 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>櫻井 丈太郎 | Jotaro Sakurai — Portfolio</title>
-  <meta name="description" content="長岡工業高等専門学校 電子制御工学科 櫻井丈太郎のポートフォリオ。自宅サーバーの構築・運用（Proxmox VE / ZFS / 10GbE）や、DCON2027作品「ユキミル」の開発など、つくって終わりではなく運用し改善し続ける取り組みを紹介しています。">
+  <meta name="description" content="長岡工業高等専門学校 電子制御工学科 櫻井丈太郎（にしかわ）のポートフォリオ。自宅サーバー（Proxmox VE / ZFS / 10GbE）の継続運用や、DCON2027に向けて開発中の除雪事故予防支援システム「ユキミル」などを紹介しています。">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
 
-  <!-- OGP / 【公開前確認】og:url と og:image は仮値のため、正式公開前に必ず差し替えてください -->
+  <link rel="canonical" href="https://nishikawa5515.dev/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
   <meta property="og:title" content="櫻井 丈太郎 | Jotaro Sakurai — Portfolio">
-  <meta property="og:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバーの構築・運用やDCON2027「ユキミル」の開発記録。">
+  <meta property="og:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバーの継続運用と、雪国の課題解決に向けた取り組み。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <!-- 【公開前差し替え必須】og:url は仮値（https://example.com/）です。正式な公開ドメインの絶対URLへ差し替えてください -->
-  <meta property="og:url" content="https://example.com/">
-  <!-- 【公開前差し替え必須】og:image は仮のSVGパスです。正式公開前にPNG画像（1200x630推奨）へ差し替え、公開ドメイン付きの絶対URLへ更新してください -->
-  <meta property="og:image" content="assets/og-placeholder.svg">
+  <meta property="og:url" content="https://nishikawa5515.dev/">
+  <meta property="og:image" content="https://nishikawa5515.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="櫻井丈太郎のポートフォリオ">
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="櫻井 丈太郎 | Jotaro Sakurai — Portfolio">
-  <meta name="twitter:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバー運用と雪国の課題解決プロジェクトの記録。">
+  <meta name="twitter:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバーの継続運用と、雪国の課題解決に向けた取り組み。">
+  <meta name="twitter:image" content="https://nishikawa5515.dev/assets/og.png">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -49,7 +56,7 @@
         <ul class="nav-list">
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#homelab">HomeLab</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#timeline">Timeline</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -65,7 +72,7 @@
             <span class="name-ja">櫻井 丈太郎</span>
             <span class="name-en">Jotaro Sakurai</span>
           </h1>
-          <p class="hero-role">Infrastructure / HomeLab / Embedded Systems</p>
+          <p class="hero-role">Electronic Control Engineering / HomeLab Operations / Snow Country Solutions</p>
         </div>
 
         <p class="hero-message">
@@ -75,45 +82,46 @@
 
         <p class="hero-lead">
           長岡工業高等専門学校で電子制御工学を学びながら、
-          自宅サーバーの構築・運用と、
+          自宅サーバー（HomeLab）の構築・継続運用と、
           雪国の課題を技術で解決するプロジェクトに取り組んでいます。
         </p>
 
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">Projectsを見る</a>
-          <a class="button button-secondary" href="#homelab">HomeLabを見る</a>
-          <!-- 正式なGitHubプロフィールURLが確定したら、hrefを正式URLへ差し替えて以下のコメントアウトを解除し復元してください
-          <a class="button button-ghost" href="#">GitHub</a>
-          -->
+          <a
+            class="button button-secondary"
+            href="https://github.com/nishikawa5515"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub</a>
+          <a class="button button-ghost" href="#contact">Contact</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="about" aria-labelledby="heading-about">
+    <section class="section reveal" id="about" aria-labelledby="heading-about">
       <div class="container">
         <header class="section-header">
           <p class="section-eyebrow">01 / Profile</p>
           <h2 id="heading-about" class="section-title">About</h2>
         </header>
 
-        <div class="about-layout">
-          <div class="about-body prose">
-            <p class="affiliation">長岡工業高等専門学校 電子制御工学科</p>
-            <p>
-              中学3年生頃から自宅サーバーの運用を始め、現在まで環境を見直しながら続けています。
-              普段から構築だけで終わらせず、監視や保守、バックアップ、障害時の復旧まで一連の運用を扱うことを意識しています。
-              複数人が利用するサービスを運用した経験もあり、止めずに維持することの難しさや事前の備えの大切さを学びました。
-            </p>
-            <p>
-              学校で学んでいる電子制御工学と自宅環境での運用経験を活かし、
-              現場の課題をきちんと理解したうえで、実際に使い続けられる仕組みを作っていきたいと考えています。
-            </p>
-          </div>
+        <div class="about-body prose">
+          <p class="affiliation">長岡工業高等専門学校 電子制御工学科</p>
+          <p>
+            中学3年生頃から自宅サーバーの運用を始め、現在まで環境を見直しながら続けています。
+            普段から構築だけで終わらせず、監視や保守、バックアップ、障害時の復旧まで一連の運用を扱うことを意識しています。
+            複数人が利用するサービスを運用した経験もあり、止めずに維持することの難しさや事前の備えの大切さを学びました。
+          </p>
+          <p>
+            学校で学んでいる電子制御工学と自宅環境での運用経験を活かし、
+            現場の課題をきちんと理解したうえで、実際に使い続けられる仕組みを作っていきたいと考えています。
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="heading-projects">
+    <section class="section reveal" id="projects" aria-labelledby="heading-projects">
       <div class="container">
         <header class="section-header">
           <p class="section-eyebrow">02 / Selected Work</p>
@@ -125,37 +133,47 @@
             <div class="project-content">
               <div class="project-meta">
                 <span class="project-category">DCON2027</span>
-                <span class="project-role">担当：チームリーダー</span>
+                <span class="project-role">開発中 / チームリーダー</span>
               </div>
               <h3 class="project-title">ユキミル</h3>
               <p class="project-description">
-                屋根雪の状態と気象情報を基に、将来の積雪や荷重を予測し、
-                危険な単独除雪を減らすための相談判断を支援する除雪事故予防支援システムです。
+                DCON2027に向けて開発を進めている除雪事故予防支援システムです。
+                屋根雪の状態と気象情報を基に将来の積雪や荷重を予測し、
+                危険な単独除雪を減らすための相談を促すことを目指しています。
               </p>
 
               <div class="project-detail-group">
-                <h4 class="detail-heading">主な取り組み</h4>
+                <h4 class="detail-heading">主な担当</h4>
                 <ul class="bullet-list">
+                  <li>チームリーダーおよび進行管理</li>
                   <li>企画立案</li>
-                  <li>チーム進行管理</li>
-                  <li>一般住宅を想定した模擬屋根の設計</li>
-                  <li>試作計画の策定</li>
-                  <li>センサー構成および予測システムの検討</li>
+                  <li>システム設計</li>
+                  <li>模擬屋根・センサー構成を含む試作推進</li>
                 </ul>
               </div>
             </div>
 
-            <figure class="project-media">
-              <div class="media-frame media-wide">
-                <img
-                  src="assets/yukimiru-placeholder.svg"
-                  alt="DCON2027「ユキミル」プロジェクト画像用プレースホルダー"
-                  width="1200"
-                  height="675"
-                  loading="lazy"
-                >
-              </div>
-            </figure>
+            <aside class="info-card" aria-label="ユキミルの概要カード">
+              <p class="card-kicker">Project Overview</p>
+              <dl class="info-list">
+                <div class="info-row">
+                  <dt>課題</dt>
+                  <dd>屋根雪の状態や荷重の判断が難しく、危険な単独除雪につながりやすい。</dd>
+                </div>
+                <div class="info-row">
+                  <dt>アプローチ</dt>
+                  <dd>屋根雪の状態と気象情報から将来の積雪・荷重を予測し、周囲へ相談する判断を支援する。</dd>
+                </div>
+                <div class="info-row">
+                  <dt>役割</dt>
+                  <dd>チームリーダー、企画、システム設計、試作推進。</dd>
+                </div>
+                <div class="info-row">
+                  <dt>現在地</dt>
+                  <dd>DCON2027に向けてシステム設計と試作を進行中。</dd>
+                </div>
+              </dl>
+            </aside>
           </article>
 
           <article class="project-item">
@@ -166,37 +184,59 @@
               </div>
               <h3 class="project-title">HomeLab</h3>
               <p class="project-description">
-                Proxmox VE、ZFS、10GbEを中心に、構築、監視、バックアップ、障害対応、
-                復旧試験まで継続的に行っている自宅サーバー環境です。
-                運用を通じて得られた知見を記録し、再現性のある保守手順の整備に取り組んでいます。
+                Proxmox VE、ZFS、10GbE、Docker / Linux を中心に構築・運用している自宅サーバー環境です。
+                機器を組んで動かすだけで終わらせず、監視、バックアップ、障害の切り分け、
+                復元確認まで含めた継続運用を重視しています。
               </p>
 
               <div class="project-detail-group">
                 <h4 class="detail-heading">主な技術要素</h4>
-                <ul class="tag-list" aria-label="HomeLabの技術キーワード">
+                <ul class="tag-list" aria-label="HomeLabの技術要素">
                   <li>Proxmox VE</li>
-                  <li>Linux</li>
-                  <li>ZFS RAIDZ2</li>
+                  <li>ZFS</li>
                   <li>10GbE</li>
-                  <li>Docker</li>
-                  <li>Tailscale</li>
-                  <li>Uptime Kuma</li>
-                  <li>Backup and Recovery</li>
+                  <li>Docker / Linux</li>
+                  <li>Cloudflare Tunnel</li>
+                  <li>Monitoring</li>
+                  <li>Backup &amp; Recovery</li>
                 </ul>
               </div>
             </div>
 
-            <figure class="project-media">
-              <div class="media-frame media-wide">
-                <img
-                  src="assets/homelab-placeholder.svg"
-                  alt="自宅サーバー環境（HomeLab）画像用プレースホルダー"
-                  width="1200"
-                  height="675"
-                  loading="lazy"
-                >
+            <aside class="arch-card" aria-label="HomeLabの抽象構成図">
+              <p class="card-kicker">Architecture Overview</p>
+              <div class="arch-flow">
+                <div class="arch-node">
+                  <span class="arch-node-title">Internet</span>
+                  <span class="arch-node-sub">HTTPS Access</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"></div>
+                <div class="arch-node arch-node-accent">
+                  <span class="arch-node-title">Cloudflare Tunnel</span>
+                  <span class="arch-node-sub">Outbound Encrypted Routing</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"></div>
+                <div class="arch-node">
+                  <span class="arch-node-title">Proxmox VE</span>
+                  <span class="arch-node-sub">Private Virtualization Host</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true"></div>
+                <div class="arch-branches">
+                  <div class="arch-branch">
+                    <span class="arch-branch-title">Services</span>
+                    <span class="arch-branch-sub">Web / Containers</span>
+                  </div>
+                  <div class="arch-branch">
+                    <span class="arch-branch-title">Monitoring</span>
+                    <span class="arch-branch-sub">Health Checks</span>
+                  </div>
+                  <div class="arch-branch">
+                    <span class="arch-branch-title">Backup</span>
+                    <span class="arch-branch-sub">ZFS / Recovery</span>
+                  </div>
+                </div>
               </div>
-            </figure>
+            </aside>
           </article>
 
           <article class="project-item project-item-text-only">
@@ -217,110 +257,70 @@
       </div>
     </section>
 
-    <section class="section" id="homelab" aria-labelledby="heading-homelab">
+    <section class="section reveal" id="skills" aria-labelledby="heading-skills">
       <div class="container">
         <header class="section-header">
-          <p class="section-eyebrow">03 / Operations Mindset</p>
-          <h2 id="heading-homelab" class="section-title">HomeLab</h2>
-          <p class="section-intro">
-            機器を並べること自体を目的とせず、「設計して動かし、状態を把握し、壊れたときに戻せる」
-            という運用サイクルを日常的に回す場として活用しています。
-          </p>
-        </header>
-
-        <div class="pillars-grid">
-          <article class="pillar-item">
-            <p class="pillar-index">01</p>
-            <h3 class="pillar-title">Build</h3>
-            <p class="pillar-summary">
-              仮想化基盤、ストレージ、ネットワークの設計と構築。
-            </p>
-            <p class="pillar-note">
-              用途ごとに役割を整理し、後からの構成変更や保守がしやすい形を意識して基盤を組み立てています。
-            </p>
-          </article>
-
-          <article class="pillar-item">
-            <p class="pillar-index">02</p>
-            <h3 class="pillar-title">Operate</h3>
-            <p class="pillar-summary">
-              監視、バックアップ、アップデート、運用台帳の管理。
-            </p>
-            <p class="pillar-note">
-              稼働状況を継続的に把握し、構成変更や更新履歴を残すことで、属人化を防ぎながら安定した維持を図っています。
-            </p>
-          </article>
-
-          <article class="pillar-item">
-            <p class="pillar-index">03</p>
-            <h3 class="pillar-title">Recover</h3>
-            <p class="pillar-summary">
-              障害の切り分け、復旧、バックアップからの復元確認。
-            </p>
-            <p class="pillar-note">
-              トラブル時の原因確認にとどまらず、バックアップから実際に復元できるかを定期的に検証しています。
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="heading-skills">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-eyebrow">04 / Technical Stack</p>
+          <p class="section-eyebrow">03 / Technical Stack</p>
           <h2 id="heading-skills" class="section-title">Skills</h2>
         </header>
 
         <div class="skills-grid">
-          <div class="skill-group">
-            <h3 class="skill-category">Infrastructure</h3>
-            <ul class="skill-list">
-              <li>Proxmox VE</li>
-              <li>Linux</li>
-              <li>Docker</li>
-              <li>Nginx</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <h3 class="skill-category">Linux / Debian</h3>
+            <p class="skill-desc">
+              自宅サーバーの基盤OSとして日常的に利用し、サービス設定やパッケージ保守、トラブル切り分けを行っています。
+            </p>
+          </article>
 
-          <div class="skill-group">
-            <h3 class="skill-category">Storage and Network</h3>
-            <ul class="skill-list">
-              <li>ZFS</li>
-              <li>RAIDZ2</li>
-              <li>10GbE</li>
-              <li>Samba</li>
-              <li>Tailscale</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <h3 class="skill-category">Proxmox VE / LXC / VM / ZFS</h3>
+            <p class="skill-desc">
+              用途に応じたコンテナ・仮想マシンの分離構成と、ZFSを用いたストレージ管理・スナップショット運用を実践しています。
+            </p>
+          </article>
 
-          <div class="skill-group">
-            <h3 class="skill-category">Operations</h3>
-            <ul class="skill-list">
-              <li>Uptime Kuma</li>
-              <li>Backup</li>
-              <li>Recovery Testing</li>
-              <li>Documentation</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <h3 class="skill-category">Networking / 10GbE / Cloudflare Tunnel</h3>
+            <p class="skill-desc">
+              10GbEを含む宅内ネットワークの構成管理と、ルーターのポート開放に頼らない安全なWeb公開構成を扱っています。
+            </p>
+          </article>
 
-          <div class="skill-group">
-            <h3 class="skill-category">Development</h3>
-            <ul class="skill-list">
-              <li>Python</li>
-              <li>C</li>
-              <li>Git</li>
-              <li>HTML / CSS</li>
-            </ul>
-          </div>
+          <article class="skill-card">
+            <h3 class="skill-category">Git / GitHub Actions</h3>
+            <p class="skill-desc">
+              変更履歴の管理に加え、静的サイトの構文チェックや公開前検証をワークフローとして自動化しています。
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-category">HTML / CSS / JavaScript / Nginx</h3>
+            <p class="skill-desc">
+              外部依存のない軽量な静的サイトの設計・実装と、Nginxを用いた静的配信設定を行っています。
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-category">Monitoring / Backup / Recovery</h3>
+            <p class="skill-desc">
+              死活監視や定期バックアップの仕組みを整え、障害発生時に手順どおり復元できるかの検証まで重視しています。
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-category">Project leadership</h3>
+            <p class="skill-desc">
+              DCON2027「ユキミル」でチームリーダーを務め、企画立案、スケジュール進行、設計・試作の推進を担当しています。
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="timeline" aria-labelledby="heading-timeline">
+    <section class="section reveal" id="timeline" aria-labelledby="heading-timeline">
       <div class="container">
         <header class="section-header">
-          <p class="section-eyebrow">05 / Activity Log</p>
+          <p class="section-eyebrow">04 / Activity Log</p>
           <h2 id="heading-timeline" class="section-title">Timeline</h2>
         </header>
 
@@ -354,54 +354,73 @@
       </div>
     </section>
 
-    <section class="section section-last" id="contact" aria-labelledby="heading-contact">
+    <section class="section section-last reveal" id="contact" aria-labelledby="heading-contact">
       <div class="container">
         <header class="section-header">
-          <p class="section-eyebrow">06 / Links</p>
+          <p class="section-eyebrow">05 / Links</p>
           <h2 id="heading-contact" class="section-title">Contact</h2>
           <p class="section-intro">
-            現在、公開用の連絡先と活動リンクを準備しています。
-            公開準備が整い次第、GitHub、note、連絡先を掲載します。
+            ご連絡はメールにてお願いいたします。コードや公開リポジトリは GitHub にまとめています。
           </p>
         </header>
 
-        <!--
-          正式なURLおよびメールアドレスが確定したら、以下の contact-list のコメントアウトを解除して復元してください。
-          復元時の差し替え箇所：
-          1. GitHub: href に正式なGitHubプロフィールURL、contact-meta に表示テキストを設定
-          2. note: href に正式なnoteプロフィールURL、contact-meta に表示テキストを設定
-          3. Email: href の mailto: および contact-meta の表示テキストを正式なメールアドレスへ差し替え
-        <ul class="contact-list">
-          <li class="contact-item">
-            <a class="contact-link" href="#">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-meta">正式なGitHub URLを設定</span>
-            </a>
-          </li>
-          <li class="contact-item">
-            <a class="contact-link" href="#">
-              <span class="contact-label">note</span>
-              <span class="contact-meta">正式なnote URLを設定</span>
-            </a>
-          </li>
-          <li class="contact-item">
-            <a class="contact-link" href="mailto:contact@example.com">
+        <p class="contact-identity">
+          櫻井 丈太郎 / Jotaro Sakurai（オンライン活動名：にしかわ）
+        </p>
+
+        <ul class="contact-grid">
+          <li class="contact-card">
+            <a class="contact-link" href="mailto:contact@nishikawa5515.dev">
               <span class="contact-label">Email</span>
-              <span class="contact-meta">contact@example.com</span>
+              <span class="contact-meta">contact@nishikawa5515.dev</span>
             </a>
           </li>
+
+          <li class="contact-card">
+            <a
+              class="contact-link"
+              href="https://github.com/nishikawa5515"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-label">GitHub</span>
+              <span class="contact-meta">github.com/nishikawa5515</span>
+            </a>
+          </li>
+
+          <!--
+            SNSリンクカード追加テンプレート（assets/配下にアイコン画像を配置して追加）
+            <li class="contact-card">
+              <a
+                class="contact-link contact-link-with-icon"
+                href="https://..."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-heading">
+                  <img
+                    class="contact-icon"
+                    src="assets/icon-x.png"
+                    alt=""
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                  >
+                  <span class="contact-label">X</span>
+                </span>
+                <span class="contact-meta">@handle</span>
+              </a>
+            </li>
+          -->
         </ul>
-        -->
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <!-- Cloudflare Tunnelで公開できた後は、以下の文章へ戻してください：
-           This website is self-hosted on a private Proxmox VE environment and published through Cloudflare Tunnel. -->
       <p class="footer-hosting">
-        This website is being prepared for self-hosting on a private Proxmox VE environment.
+        This website is self-hosted on a private Proxmox VE environment and published through Cloudflare Tunnel.
       </p>
       <div class="footer-meta">
         <p class="footer-copy">&copy; 2026 Jotaro Sakurai</p>
