@@ -1,0 +1,45 @@
+name: Validate portfolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate files
+        run: python3 scripts/validate_site.py
+      - name: Test local HTTP response
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          for attempt in $(seq 1 10); do
+            curl --fail --silent --show-error --head http://127.0.0.1:8080/ && exit 0
+            sleep 1
+          done
+          cat /tmp/http.log
+          exit 1
+      - name: Confirm sensitive files are absent
+        run: |
+          test ! -f .env
+          test ! -f id_rsa
+          test ! -f id_ed25519
+          test ! -f cloudflared.yml
+          test ! -f cert.pem
