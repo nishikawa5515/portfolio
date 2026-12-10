@@ -9,3 +9,6 @@ Thumbs.db
 *.pem
 cloudflared*
 portfolio*.zip
+
+__pycache__/
+*.py[cod]
