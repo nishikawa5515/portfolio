@@ -27,8 +27,8 @@
   <meta name="twitter:description" content="つくるだけで終わらせず、運用し、直し、改善し続ける。自宅サーバーの継続運用と、雪国の課題解決に向けた取り組み。">
   <meta name="twitter:image" content="https://nishikawa5515.dev/assets/og.png">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261210b">
+  <script src="script.js?v=20261210b" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -69,45 +69,64 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-name">
-      <div class="container">
-        <div class="hero-identity">
-          <div class="hero-profile">
-            <img
-              class="hero-avatar"
-              src="assets/favicon.png"
-              alt="にしかわのアイコン"
-              width="72"
-              height="72"
-            >
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <div class="hero-identity">
+            <p class="hero-badge">Electronic Control Engineering &middot; HomeLab</p>
             <h1 id="hero-name" class="hero-name">
               <span class="name-ja">櫻井 丈太郎</span>
               <span class="name-en">Jotaro Sakurai / にしかわ</span>
             </h1>
           </div>
-          <p class="hero-role">Electronic Control Engineering / HomeLab Operations / Snow Country Solutions</p>
+
+          <p class="hero-message">
+            つくるだけで終わらせず、<br>
+            運用し、直し、改善し続ける。
+          </p>
+
+          <p class="hero-lead">
+            長岡工業高等専門学校で電子制御工学を学びながら、
+            自宅サーバー（HomeLab）の構築・継続運用と、
+            雪国の課題を技術で解決するプロジェクトに取り組んでいます。
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Projectsを見る</a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/nishikawa5515"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+            <a class="button button-ghost" href="#contact">Contact</a>
+          </div>
         </div>
 
-        <p class="hero-message">
-          つくるだけで終わらせず、<br>
-          運用し、直し、改善し続ける。
-        </p>
-
-        <p class="hero-lead">
-          長岡工業高等専門学校で電子制御工学を学びながら、
-          自宅サーバー（HomeLab）の構築・継続運用と、
-          雪国の課題を技術で解決するプロジェクトに取り組んでいます。
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Projectsを見る</a>
-          <a
-            class="button button-secondary"
-            href="https://github.com/nishikawa5515"
-            target="_blank"
-            rel="noopener noreferrer"
-          >GitHub</a>
-          <a class="button button-ghost" href="#contact">Contact</a>
-        </div>
+        <aside class="hero-card" aria-label="プロフィール概要">
+          <div class="hero-card-visual">
+            <img
+              class="hero-avatar"
+              src="assets/favicon.png"
+              alt="にしかわのアイコン"
+              width="112"
+              height="112"
+            >
+          </div>
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt>Affiliation</dt>
+              <dd>長岡高専 電子制御工学科</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Current Focus</dt>
+              <dd>DCON2027「ユキミル」 / HomeLab</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Hosting</dt>
+              <dd>Proxmox VE &amp; Cloudflare Tunnel</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
 
