@@ -209,7 +209,7 @@ if(counterEnabled){
   refreshCounts();
 }
 
-let pawMotion,padMotion,idle,hold,gesture=null,earMotion,headMotion,lastHeart=0;
+let pawMotion,padMotion,clawMotion,idle,hold,gesture=null,earMotion,headMotion,lastHeart=0;
 const asleep=()=>cat.dataset.face==="sleep";
 function animate(node,frames,duration){
 if(!reduce.matches&&node.animate)return node.animate(frames,{duration,easing:"ease-out"});
@@ -246,12 +246,15 @@ headMotion?.cancel();
 earMotion?.cancel();
 pawMotion?.cancel();
 padMotion?.cancel();
+clawMotion?.cancel();
 if(key==="paw"){
   const dir=right?1:-1;
   const paw=el(right?".paw-r":".paw-l");
+  const duration=950;
   const pose=(lift,angle,scale)=>({transform:"translate("+dir*lift*.24+"px,"+(-lift)+"px) rotate("+angle*dir+"deg) scale("+scale+")"});
-  pawMotion=animate(paw,[pose(0,0,1),pose(-3,0,.96),pose(47,19,1.15),pose(47,-7,1.15),pose(44,12,1.15),pose(0,0,1)],950);
-  padMotion=animate(paw.querySelector(".paw-pads"),[{opacity:0},{opacity:1,offset:.32},{opacity:1,offset:.8},{opacity:0}],950);
+  pawMotion=animate(paw,[pose(0,0,1),pose(-3,0,.96),pose(47,19,1.15),pose(47,-7,1.15),pose(44,12,1.15),pose(0,0,1)],duration);
+  clawMotion=animate(paw.querySelector(".paw-claws"),[{opacity:0},{opacity:0}],duration);
+  padMotion=animate(paw.querySelector(".paw-pads"),[{opacity:0},{opacity:1,offset:.32},{opacity:1,offset:.8},{opacity:0}],duration);
   spark(right ? .82 : .18,.76,"✦");
 }
 if(key==="ear"){
