@@ -48,7 +48,7 @@ if(themeButton){themeButton.addEventListener("click",()=>{const nextTheme=getAct
 applyTheme(nextTheme,true);
 });
 }
-const handleSystemThemeChange=(event)=>{if(!readStoredTheme()){syncThemeButton(event.matches?"dark":"light");
+const handleSystemThemeChange=(event)=>{if(!readStoredTheme()){syncThemeButton(getActiveTheme());
 }
 };
 if(typeof darkQuery.addEventListener==="function"){darkQuery.addEventListener("change",handleSystemThemeChange);
@@ -115,4 +115,151 @@ if(sections.length>0){const sectionObserver=new IntersectionObserver((entries)=>
 sections.forEach((section)=>sectionObserver.observe(section));
 }
 }
+(()=>{
+"use strict";
+const cat=document.getElementById("neko");
+if(!cat)return;
+const el=s=>cat.querySelector(s);
+const face=el("#neko-face"),pet=el("#neko-pet"),nap=el("#neko-nap");
+const line=el("#neko-line"),hello=line.textContent,look=el(".neko-look"),pop=el(".neko-pop");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const voices={
+pet:["ごろごろ……","そこ、もうちょい右。","にゃー。","サーバーばっかり見てないで。","もう一回、いい？"],
+ear:["ぴくっ。","今、電車の音した？","サーバーのファンの音か。"],
+nose:["ぷにっ。","そこ、リセットボタンじゃないよ。","鼻で再起動はできません。"],
+cheek:["むに。","これは冬毛です。","にゃっ。"],
+wake:["えっ、もう長岡？","……おはよ。","寝過ごしたかと思った。"],
+sleep:["長岡に着いたら起こして。","留守番、サーバーに任せた。","すぴー……"]
+};
+const counts={};
+let idle,hold,gesture=null,earMotion,headMotion,lastHeart=0;
+const asleep=()=>cat.dataset.face==="sleep";
+function animate(node,frames,duration){
+if(!reduce.matches&&node.animate)return node.animate(frames,{duration,easing:"ease-out"});
+}
+function resetLook(){look.style.removeProperty("transform")}
+let beforeSleep;
+function setFace(kind,words){
+const sleep=kind==="sleep";
+if(sleep!==asleep()){
+  root.classList.toggle("neko-night",sleep);
+  if(sleep){
+    beforeSleep=root.getAttribute("data-theme");
+    applyTheme("dark",false);
+  }else if(beforeSleep===null){
+    root.removeAttribute("data-theme");
+    syncThemeButton(getActiveTheme());
+  }else{
+    applyTheme(beforeSleep,false);
+  }
+}
+clearTimeout(idle);
+resetLook();
+cat.dataset.face=kind;
+line.textContent=words;
+face.setAttribute("aria-label",asleep()?"猫を起こす":"猫をつつく");
+nap.querySelector("span").textContent=asleep()?"起こす":"おやすみ";
+}
+function react(key,right=false){
+const i=counts[key]||0;
+counts[key]=i+1;
+const kind=key==="sleep"?"sleep":key==="pet"?"love":key==="nose"||key==="cheek"?"boop":"normal";
+setFace(kind,voices[key][i%voices[key].length]);
+headMotion?.cancel();
+earMotion?.cancel();
+if(key==="ear"){
+const r=right?1:-1;
+earMotion=animate(el(right?".ear-r":".ear-l"),[0,16,-6,10,0].map(a=>({transform:"rotate("+a*r+"deg)"})),550);
+headMotion=animate(el(".neko-head"),[0,5,5,0].map(a=>({transform:"rotate("+a*r+"deg)"})),880);
+}else if(key!=="sleep"){
+headMotion=animate(el(".neko-head"),[{transform:"translateY(6px) scale(1.02,.95)"},{transform:"translateY(-10px) scale(.98,1.04)",offset:.42},{}],430);
+}
+animate(line,[{transform:"scale(.94)"},{transform:"scale(1.03)"},{transform:"none"}],300);
+if(key==="pet"){
+spark(.22,.35,"♥");
+spark(.79,.29,"♥");
+}else if(key==="sleep")spark(.8,.32,"Z");
+else if(key==="nose")spark(.82,.3,"!");
+else if(key==="wake")spark(.16,.25,"♪");
+if(!asleep())idle=setTimeout(()=>setFace("normal",hello),4000);
+}
+function spark(x,y,s){
+if(reduce.matches||!pop.animate||pop.childElementCount>=9)return;
+const dot=document.createElement("i");
+dot.textContent=s;
+dot.style.left=(x*100-3)+"%";
+dot.style.top=(y*100-5)+"%";
+pop.append(dot);
+const drift=x<.5?-1:1;
+const a=dot.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"translateY(-18px) scale(1.05)",offset:.24},{opacity:0,transform:"translate("+drift*19+"px,-65px) rotate("+drift*22+"deg) scale(.65)"}],{duration:1030,easing:"ease-out"});
+a.onfinish=a.oncancel=()=>dot.remove();
+}
+function coords(e){
+const box=face.getBoundingClientRect();
+return [(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height];
+}
+function tap(x,y){
+if(asleep())return react("wake");
+if(y<.39&&(x<.39||x>.64))return react("ear",x>.5);
+if(y<.44)return react("pet");
+if(x>.41&&x<.59&&y>.54&&y<.79)return react("nose");
+return react("cheek");
+}
+themeButton?.addEventListener("click",()=>{
+if(asleep()){
+  beforeSleep=getActiveTheme();
+  react("wake");
+}
+});
+face.addEventListener("pointerdown",e=>{
+if(!e.isPrimary||e.button!==0||gesture)return;
+const [x,y]=coords(e);
+gesture={id:e.pointerId,x,y,last:e.clientX,travel:0,done:false};
+face.setPointerCapture(e.pointerId);
+hold=setTimeout(()=>{
+if(!gesture)return;
+gesture.done=true;
+react(asleep()?"wake":"sleep");
+},620);
+});
+face.addEventListener("pointermove",e=>{
+if(!e.isPrimary)return;
+const [x,y]=coords(e);
+if(gesture&&gesture.id===e.pointerId){
+gesture.travel+=Math.abs(e.clientX-gesture.last);
+gesture.last=e.clientX;
+if(gesture.travel>12||Math.abs(gesture.y-y)>.07)clearTimeout(hold);
+if(!gesture.done&&Math.abs(gesture.y-y)>.09&&gesture.travel<18)gesture.done=true;
+if(!gesture.done&&gesture.travel>17){
+gesture.done=gesture.petting=true;
+react("pet");
+}
+if(gesture.petting&&performance.now()-lastHeart>145){
+lastHeart=performance.now();
+if(x>.05&&x<.95&&y>0&&y<1)spark(x,y,"♥");
+}
+}
+if(!reduce.matches&&!asleep()){
+const clamp=n=>Math.min(1,Math.max(-1,n));
+look.style.transform="translate("+clamp(x*2-1)*10+"px,"+clamp(y*2-1)*6+"px)";
+}
+});
+function endTouch(e){
+if(!gesture||gesture.id!==e.pointerId)return;
+const touch=gesture;
+gesture=null;
+clearTimeout(hold);
+resetLook();
+if(e.type==="pointerup"&&!touch.done){
+const [x,y]=coords(e);
+if(x>=0&&x<=1&&y>=0&&y<=1&&Math.abs(y-touch.y)<.18)tap(touch.x,touch.y);
+}
+}
+for(const event of ["pointerup","pointercancel","lostpointercapture"])face.addEventListener(event,endTouch);
+face.addEventListener("pointerleave",resetLook);
+face.addEventListener("click",e=>{if(e.detail===0||!window.PointerEvent)tap(.5,.65)});
+pet.addEventListener("click",()=>react("pet"));
+nap.addEventListener("click",()=>react(asleep()?"wake":"sleep"));
+document.documentElement.classList.add("has-neko");
+})();
 })();

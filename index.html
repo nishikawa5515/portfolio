@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="にしかわ">
 <meta name="twitter:description" content="にしかわのなんちゃってポートフォリオ">
 <meta name="twitter:image" content="https://nishikawa5515.dev/assets/og.png">
-<link rel="stylesheet" href="style.css?v=ea89c70b">
-<script src="script.js?v=3f4ac9c0" defer></script>
+<link rel="stylesheet" href="style.css?v=86bdd7e8">
+<script src="script.js?v=36ec1c6e" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -61,6 +61,20 @@
 </header>
 <main id="main-content">
 <section class="hero" aria-labelledby="hero-name">
+<div class="night" aria-hidden="true">
+<svg class="moon" viewBox="0 0 132 128" fill="none">
+<defs><linearGradient id="moonlight" x2=".35" y2="1"><stop stop-color="#fff9d3"/><stop offset="1" stop-color="#ffd18e"/></linearGradient></defs>
+<path d="M78 8a54 54 0 1 0 42 83C73 102 39 48 78 8Z" fill="url(#moonlight)"/>
+<g fill="#e5a55f" opacity=".28"><circle cx="35" cy="74" r="8"/><circle cx="54" cy="88" r="4.5"/><circle cx="77" cy="104" r="3"/><circle cx="39" cy="39" r="4"/></g>
+<path d="M101 22q1 17 14 18-13 1-14 18-2-17-15-18 13-1 15-18Zm20 34q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10Z" fill="#fff3be"/>
+</svg>
+<svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none">
+<path fill="#504671" d="m0 24 48 12 25-8 19 6 78 30 55-22 18 3 36-13 32 17 36-7 84 24 68-18 58 11 50-19 65 23 28 2 45 7 105-28 53 16 85-7 108 10 119-27 45 3 89-26 70 19 64-15 57 11v100H0Z"/>
+<path fill="#302b4d" d="m0 41 30 14 35-4 89 25 26-5 81 15 90-21 82 17 95-15 86 21 83-14 85 9 72-20 38 9 75-4 52 10 93-3 56 7 110-37 47 14 36-12 79-11v90H0Z"/>
+<path fill="#1b1b33" d="M0 80l79 5 70 12 100-7 107 10 53-9 107 5 106-7 80 6 100-8 112 9 108-14 105 12 78-10 59 8 48-9 68-11 60 2v48H0Z"/>
+<path fill="none" stroke="#ffdd9f" stroke-width="2.4" stroke-dasharray="4 13 2 9 5 30 3 4 2 6 5 47 2 11 4 9 3 4 2 18 2 34" opacity=".76" d="m0 85 79 5 70 12 100-7 107 10 53-9 107 5 106-7 80 6 100-8 112 9 108-14 105 12 78-10 59 8 48-9 68-11 60 2"/>
+</svg>
+</div>
 <div class="container hero-grid">
 <div class="hero-main">
 <div class="hero-identity">
@@ -72,10 +86,7 @@ Electronic Control Engineering &middot; HomeLab
 <span class="name-en">Nya- / にゃー</span>
 </h1>
 </div>
-<p class="hero-message">
-学ぶための技術から、<br>
-課題を解決する技術へ。
-</p>
+<p class="hero-message">何でも屋</p>
 <p class="hero-lead">
 長岡工業高等専門学校で電子制御工学を学びながら、JTUGでデータ分析について学び、独学でITについて学び、自宅サーバーを運営しているよくわからん人です。
 </p>
@@ -86,6 +97,64 @@ Electronic Control Engineering &middot; HomeLab
 </div>
 </div>
 <aside class="hero-card" aria-label="プロフィール概要">
+<div class="neko" id="neko" data-face="normal">
+<div class="neko-say"><span id="neko-line" role="status" aria-atomic="true">あ、いらっしゃい。</span></div>
+<button id="neko-face" type="button" aria-label="猫をつつく" aria-describedby="neko-guide">
+<svg class="neko-art" viewBox="0 0 512 310" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="neko-sky" stroke="currentColor" stroke-width="5">
+<path d="M38 129q1 17 14 18-13 1-14 18-1-17-14-18 13-1 14-18Z" fill="currentColor"/>
+<path d="M455 67q2 19 16 21-14 2-16 21-2-19-16-21 14-2 16-21Z" fill="currentColor"/>
+<path d="M485 116v14m-7-7h14M72 100v12m-6-6h12"/>
+</g>
+<g class="neko-head" stroke="#484344" stroke-width="15">
+<g class="neko-ear ear-l">
+<path d="M119 105Q126 51 146 32Q155 23 169 33L231 79L211 111Z" fill="#fff" stroke="none"/>
+<path d="M121 96Q126 51 146 32Q155 23 169 33L191 49"/>
+<path d="M144 80Q150 55 158 54L188 76Z" fill="#ffc1cf" stroke="none"/>
+</g>
+<g class="neko-ear ear-r">
+<path d="M312 84Q370 47 407 50Q431 51 420 153L335 126Z" fill="#fff" stroke="none"/>
+<path d="M356 59Q387 47 407 50Q430 53 420 137"/>
+<path d="M373 85Q402 67 402 74L403 111Z" fill="#ffc1cf" stroke="none"/>
+</g>
+<path d="M120 94Q151 60 239 72Q342 72 367 79Q426 118 426 179C426 256 346 284 255 284C158 284 77 251 77 177Q77 137 120 94Z" fill="#fff" stroke="none"/>
+<path d="M119 96Q77 137 77 177C77 251 158 284 255 284C346 284 426 256 426 179Q426 143 392 115M239 72Q282 70 338 77"/>
+<g class="neko-blush" fill="#ffa2b4" stroke="none">
+<ellipse cx="145" cy="200" rx="26" ry="13" transform="rotate(-6 145 200)"/>
+<ellipse cx="362" cy="210" rx="26" ry="13" transform="rotate(6 362 210)"/>
+</g>
+<g class="neko-whiskers" stroke-width="14">
+<path d="M99 189Q62 201 53 224M127 224Q110 237 96 266M388 198Q423 208 449 229M375 232Q392 240 404 258"/>
+</g>
+<g class="neko-look">
+<g class="neko-eyes"><path d="M198 124Q196 154 195 176M319 138Q322 163 319 187" stroke-width="19"/></g>
+<path class="neko-grin" d="M170 162Q192 120 217 157M295 164Q321 128 342 172"/>
+<path class="neko-shut" d="M168 154Q193 177 216 155M296 161Q321 186 345 164" stroke-width="13"/>
+<path class="neko-wow" d="M175 129L214 155L177 173M341 139L304 162L339 183" stroke-width="14"/>
+<path class="neko-mouth" d="M246 214L254 199L270 213" stroke-width="16"/>
+<path class="neko-smile" d="M223 202Q237 226 254 203Q270 228 285 204" stroke-width="12"/>
+<ellipse class="neko-o" cx="255" cy="207" rx="13" ry="16" fill="#fb8da7" stroke-width="10"/>
+</g>
+</g>
+<g class="neko-feet" stroke="#484344" stroke-width="11" fill="white">
+<g class="neko-foot">
+<path d="M128 269C133 223 206 226 204 271C202 306 122 306 128 269Z"/>
+<path d="M152 291l2-11M176 295l1-13" stroke-width="7"/>
+</g>
+<g class="neko-foot">
+<path d="M309 270C307 226 379 221 385 268C388 305 311 308 309 270Z"/>
+<path d="M335 294l-1-12M360 291l-1-12" stroke-width="7"/>
+</g>
+</g>
+</svg>
+<span class="neko-pop" aria-hidden="true"></span>
+</button>
+<span id="neko-guide" class="neko-guide">耳や鼻をつついたり、頭を横になでたりできます。長押しでおやすみ。</span>
+<div class="neko-controls">
+<button type="button" id="neko-pet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="4" cy="10" rx="2.25" ry="3" transform="rotate(-20 4 10)"/><ellipse cx="9.3" cy="5.9" rx="2.15" ry="3.1"/><ellipse cx="15.6" cy="6.4" rx="2.15" ry="3.1" transform="rotate(12 15.6 6.4)"/><ellipse cx="20.4" cy="11.5" rx="2.15" ry="3" transform="rotate(23 20.4 11.5)"/><path d="M4.5 17.8C5 15 9 10 12 10.5C15.3 10.8 19.5 16 19 19C18 23.7 13 20.4 11 20.3C8.7 20.1 3.6 22.3 4.5 17.8"/></svg>なでる</button>
+<button type="button" id="neko-nap"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="neko-moon" d="M20.6 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.6 14Z"/><g class="neko-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg><span>おやすみ</span></button>
+</div>
+</div>
 <div class="hero-card-visual">
 <img class="hero-avatar" src="assets/favicon.png?v=68dae192" alt="にしかわのアイコン" width="112" height="112">
 </div>
