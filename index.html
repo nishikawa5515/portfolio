@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="にしかわ">
 <meta name="twitter:description" content="にしかわのなんちゃってポートフォリオ">
 <meta name="twitter:image" content="https://nishikawa5515.dev/assets/og.png">
-<link rel="stylesheet" href="style.css?v=86bdd7e8">
-<script src="script.js?v=36ec1c6e" defer></script>
+<link rel="stylesheet" href="style.css?v=49d6fb76">
+<script src="script.js?v=a0eacba3" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -137,22 +137,41 @@ Electronic Control Engineering &middot; HomeLab
 </g>
 </g>
 <g class="neko-feet" stroke="#484344" stroke-width="11" fill="white">
-<g class="neko-foot">
+<g class="neko-foot paw-l">
 <path d="M128 269C133 223 206 226 204 271C202 306 122 306 128 269Z"/>
 <path d="M152 291l2-11M176 295l1-13" stroke-width="7"/>
+<g class="paw-pads" transform="translate(166 265)">
+<ellipse cx="-19" cy="-4" rx="4.5" ry="6"/><ellipse cx="-7" cy="-12" rx="5" ry="6.6"/><ellipse cx="7" cy="-12" rx="5" ry="6.6"/><ellipse cx="19" cy="-4" rx="4.5" ry="6"/>
+<path d="M-13 7C-9 4-7-3 0-3S9 4 13 7C20 16 10 18 4 16Q0 14-4 16C-10 18-20 16-13 7Z"/>
 </g>
-<g class="neko-foot">
+</g>
+<g class="neko-foot paw-r">
 <path d="M309 270C307 226 379 221 385 268C388 305 311 308 309 270Z"/>
 <path d="M335 294l-1-12M360 291l-1-12" stroke-width="7"/>
+<g class="paw-pads" transform="translate(347 265)">
+<ellipse cx="-19" cy="-4" rx="4.5" ry="6"/><ellipse cx="-7" cy="-12" rx="5" ry="6.6"/><ellipse cx="7" cy="-12" rx="5" ry="6.6"/><ellipse cx="19" cy="-4" rx="4.5" ry="6"/>
+<path d="M-13 7C-9 4-7-3 0-3S9 4 13 7C20 16 10 18 4 16Q0 14-4 16C-10 18-20 16-13 7Z"/>
+</g>
 </g>
 </g>
 </svg>
 <span class="neko-pop" aria-hidden="true"></span>
 </button>
-<span id="neko-guide" class="neko-guide">耳や鼻をつついたり、頭を横になでたりできます。長押しでおやすみ。</span>
+<span id="neko-guide" class="neko-guide">頭を横になでたり、耳や鼻をつついたりできます。手をタップ、または左右の矢印キーでお手。長押しでおやすみ。</span>
 <div class="neko-controls">
 <button type="button" id="neko-pet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="4" cy="10" rx="2.25" ry="3" transform="rotate(-20 4 10)"/><ellipse cx="9.3" cy="5.9" rx="2.15" ry="3.1"/><ellipse cx="15.6" cy="6.4" rx="2.15" ry="3.1" transform="rotate(12 15.6 6.4)"/><ellipse cx="20.4" cy="11.5" rx="2.15" ry="3" transform="rotate(23 20.4 11.5)"/><path d="M4.5 17.8C5 15 9 10 12 10.5C15.3 10.8 19.5 16 19 19C18 23.7 13 20.4 11 20.3C8.7 20.1 3.6 22.3 4.5 17.8"/></svg>なでる</button>
 <button type="button" id="neko-nap"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="neko-moon" d="M20.6 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.6 14Z"/><g class="neko-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg><span>おやすみ</span></button>
+</div>
+<div class="neko-tally" role="group" aria-label="なでた回数" hidden>
+<div title="このブラウザでなでた回数">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8.5A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 10 3.5C22 14 14 19 12 21Z"/></svg>
+あなた<output id="pet-mine" aria-label="このブラウザでなでた回数" aria-live="polite" aria-atomic="true">…</output>
+</div>
+<div title="みんながなでた累計回数">
+<svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.4 3.4 0 0 1 0 6.5M18 15q4 1 4 5"/></svg>
+みんな<output id="pet-total" aria-label="みんながなでた累計回数" aria-live="off">…</output>
+</div>
+<button type="button" id="pet-retry" hidden>再接続</button>
 </div>
 </div>
 <div class="hero-card-visual">

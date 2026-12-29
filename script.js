@@ -127,12 +127,89 @@ const voices={
 pet:["ごろごろ……","そこ、もうちょい右。","にゃー。","サーバーばっかり見てないで。","もう一回、いい？"],
 ear:["ぴくっ。","今、電車の音した？","サーバーのファンの音か。"],
 nose:["ぷにっ。","そこ、リセットボタンじゃないよ。","鼻で再起動はできません。"],
+paw:["はい、タッチ！","お手。おかわりは？","肉球、押してみる？"],
 cheek:["むに。","これは冬毛です。","にゃっ。"],
 wake:["えっ、もう長岡？","……おはよ。","寝過ごしたかと思った。"],
 sleep:["長岡に着いたら起こして。","留守番、サーバーに任せた。","すぴー……"]
 };
 const counts={};
-let idle,hold,gesture=null,earMotion,headMotion,lastHeart=0;
+// Both counts come from the same transaction. The anonymous ID stays in an HttpOnly cookie.
+const mine=el("#pet-mine"),tally=el("#pet-total"),retry=el("#pet-retry"),box=el(".neko-tally");
+const api="/api/pets",pending=[];
+const counterEnabled=location.origin==="https://nishikawa5515.dev";
+let confirmed=-1,writing=false,reading=false,updated=0;
+function showCount(output,value){
+  const digits=document.createElement("strong");
+  digits.textContent=value.toLocaleString("ja-JP");
+  output.replaceChildren(digits,"回");
+}
+async function requestCounts(key){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),7000);
+  try{
+    const res=await fetch(api,{method:key?"POST":"GET",body:key||undefined,
+      credentials:"same-origin",cache:"no-store",referrerPolicy:"same-origin",
+      signal:controller.signal,keepalive:!!key});
+    if(!res.ok)throw Error(res.status===409?"cookie":"offline");
+    const data=await res.json();
+    if(![data.mine,data.total].every(v=>Number.isSafeInteger(v)&&v>=0)||data.mine>data.total)throw Error("Invalid counts");
+    showCount(mine,data.mine);
+    showCount(tally,data.total);
+    confirmed=data.total;
+    updated=Date.now();
+    box.hidden=false;
+  }finally{clearTimeout(timeout)}
+}
+function showFailure(error){
+  if(confirmed<0){pending.length=0;return}
+  retry.textContent=error.message==="cookie"?"Cookieを許可して再接続":"再接続";
+  retry.hidden=false;
+}
+async function refreshCounts(){
+  if(!counterEnabled||reading||writing||document.hidden)return;
+  reading=true;
+  try{
+    const locks=window.navigator?.locks;
+    if(confirmed<0&&locks)await locks.request("neko-init",()=>requestCounts());
+    else await requestCounts();
+    retry.hidden=true;
+  }catch(error){showFailure(error);return}
+  finally{reading=false}
+  if(pending.length)await sendPets();
+}
+async function sendPets(){
+  if(writing||reading||confirmed<0)return;
+  writing=true;
+  try{
+    while(pending.length){
+      const event=pending[0];
+      if(Date.now()-event.at>840000){pending.shift();continue}
+      await requestCounts(event.key);
+      pending.shift();
+      for(const output of [mine,tally])animate(output,[{transform:"scale(1.16)"},{transform:"scale(1)"}],250);
+    }
+    retry.hidden=true;
+  }catch(error){showFailure(error)}
+  finally{writing=false}
+}
+function countPet(){
+  if(!counterEnabled||pending.length>=100||(confirmed<0&&!reading))return;
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  const key=Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("");
+  pending.push({key,at:Date.now()});
+  animate(el(".neko-tally svg"),[{transform:"scale(1)"},{transform:"scale(1.42) rotate(-12deg)"},{transform:"scale(1)"}],320);
+  if(!retry.hidden)refreshCounts();
+  else sendPets();
+}
+retry.addEventListener("click",refreshCounts);
+if(counterEnabled){
+  window.addEventListener("online",refreshCounts);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-updated>5000)refreshCounts()});
+  setInterval(()=>{if(confirmed>=0&&!document.hidden&&Date.now()-updated>30000&&cat.getBoundingClientRect().bottom>0)refreshCounts()},45000);
+  refreshCounts();
+}
+
+let pawMotion,padMotion,idle,hold,gesture=null,earMotion,headMotion,lastHeart=0;
 const asleep=()=>cat.dataset.face==="sleep";
 function animate(node,frames,duration){
 if(!reduce.matches&&node.animate)return node.animate(frames,{duration,easing:"ease-out"});
@@ -163,10 +240,20 @@ nap.querySelector("span").textContent=asleep()?"起こす":"おやすみ";
 function react(key,right=false){
 const i=counts[key]||0;
 counts[key]=i+1;
-const kind=key==="sleep"?"sleep":key==="pet"?"love":key==="nose"||key==="cheek"?"boop":"normal";
+const kind=key==="sleep"?"sleep":(key==="pet"||key==="paw")?"love":key==="nose"||key==="cheek"?"boop":"normal";
 setFace(kind,voices[key][i%voices[key].length]);
 headMotion?.cancel();
 earMotion?.cancel();
+pawMotion?.cancel();
+padMotion?.cancel();
+if(key==="paw"){
+  const dir=right?1:-1;
+  const paw=el(right?".paw-r":".paw-l");
+  const pose=(lift,angle,scale)=>({transform:"translate("+dir*lift*.24+"px,"+(-lift)+"px) rotate("+angle*dir+"deg) scale("+scale+")"});
+  pawMotion=animate(paw,[pose(0,0,1),pose(-3,0,.96),pose(47,19,1.15),pose(47,-7,1.15),pose(44,12,1.15),pose(0,0,1)],950);
+  padMotion=animate(paw.querySelector(".paw-pads"),[{opacity:0},{opacity:1,offset:.32},{opacity:1,offset:.8},{opacity:0}],950);
+  spark(right ? .82 : .18,.76,"✦");
+}
 if(key==="ear"){
 const r=right?1:-1;
 earMotion=animate(el(right?".ear-r":".ear-l"),[0,16,-6,10,0].map(a=>({transform:"rotate("+a*r+"deg)"})),550);
@@ -176,6 +263,7 @@ headMotion=animate(el(".neko-head"),[{transform:"translateY(6px) scale(1.02,.95)
 }
 animate(line,[{transform:"scale(.94)"},{transform:"scale(1.03)"},{transform:"none"}],300);
 if(key==="pet"){
+countPet();
 spark(.22,.35,"♥");
 spark(.79,.29,"♥");
 }else if(key==="sleep")spark(.8,.32,"Z");
@@ -200,6 +288,7 @@ return [(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height];
 }
 function tap(x,y){
 if(asleep())return react("wake");
+if(y>=.745&&y<=1&&((x>=.22&&x<=.42)||(x>=.58&&x<=.78)))return react("paw",x>.5);
 if(y<.39&&(x<.39||x>.64))return react("ear",x>.5);
 if(y<.44)return react("pet");
 if(x>.41&&x<.59&&y>.54&&y<.79)return react("nose");
@@ -210,6 +299,11 @@ if(asleep()){
   beforeSleep=getActiveTheme();
   react("wake");
 }
+});
+face.addEventListener("keydown",e=>{
+if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+e.preventDefault();
+if(!e.repeat)react(asleep()?"wake":"paw",e.key==="ArrowRight");
 });
 face.addEventListener("pointerdown",e=>{
 if(!e.isPrimary||e.button!==0||gesture)return;
