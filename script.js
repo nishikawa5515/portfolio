@@ -125,6 +125,7 @@ const line=el("#neko-line"),hello=line.textContent,look=el(".neko-look"),pop=el(
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const voices={
 pet:["ごろごろ……","そこ、もうちょい右。","にゃー。","サーバーばっかり見てないで。","もう一回、いい？"],
+rub:["顔ない"],
 ear:["ぴくっ。","今、電車の音した？","サーバーのファンの音か。"],
 nose:["ぷにっ。","そこ、リセットボタンじゃないよ。","鼻で再起動はできません。"],
 paw:["はい、タッチ！","お手。おかわりは？","肉球、押してみる？"],
@@ -132,6 +133,7 @@ cheek:["むに。","これは冬毛です。","にゃっ。"],
 wake:["えっ、もう長岡？","……おはよ。","寝過ごしたかと思った。"],
 sleep:["長岡に着いたら起こして。","留守番、サーバーに任せた。","すぴー……"]
 };
+const expressions={pet:"love",paw:"love",rub:"blank",nose:"boop",cheek:"boop",sleep:"sleep"};
 const counts={};
 // Both counts come from the same transaction. The anonymous ID stays in an HttpOnly cookie.
 const mine=el("#pet-mine"),tally=el("#pet-total"),retry=el("#pet-retry"),box=el(".neko-tally");
@@ -155,6 +157,7 @@ async function requestCounts(key){
     if(![data.mine,data.total].every(v=>Number.isSafeInteger(v)&&v>=0)||data.mine>data.total)throw Error("Invalid counts");
     showCount(mine,data.mine);
     showCount(tally,data.total);
+    if(confirmed>=0&&data.total>confirmed&&data.total%100===0)announceMilestone();
     confirmed=data.total;
     updated=Date.now();
     box.hidden=false;
@@ -215,7 +218,15 @@ function animate(node,frames,duration){
 if(!reduce.matches&&node.animate)return node.animate(frames,{duration,easing:"ease-out"});
 }
 function resetLook(){look.style.removeProperty("transform")}
-let beforeSleep;
+let beforeSleep,milestoneTimer,reactionWords=hello;
+function announceMilestone(){
+  clearTimeout(milestoneTimer);
+  line.textContent="不思議な感覚になった";
+  milestoneTimer=setTimeout(()=>{
+    milestoneTimer=null;
+    line.textContent=reactionWords;
+  },4000);
+}
 function setFace(kind,words){
 const sleep=kind==="sleep";
 if(sleep!==asleep()){
@@ -233,15 +244,20 @@ if(sleep!==asleep()){
 clearTimeout(idle);
 resetLook();
 cat.dataset.face=kind;
-line.textContent=words;
+reactionWords=words;
+if(!milestoneTimer)line.textContent=words;
 face.setAttribute("aria-label",asleep()?"猫を起こす":"猫をつつく");
 nap.querySelector("span").textContent=asleep()?"起こす":"おやすみ";
 }
 function react(key,right=false){
+// Keep the milestone readable during repeated pets, but let a new action speak.
+if(key!=="pet"&&milestoneTimer){
+  clearTimeout(milestoneTimer);
+  milestoneTimer=null;
+}
 const i=counts[key]||0;
 counts[key]=i+1;
-const kind=key==="sleep"?"sleep":(key==="pet"||key==="paw")?"love":key==="nose"||key==="cheek"?"boop":"normal";
-setFace(kind,voices[key][i%voices[key].length]);
+setFace(expressions[key]||"normal",voices[key][i%voices[key].length]);
 headMotion?.cancel();
 earMotion?.cancel();
 pawMotion?.cancel();
@@ -289,6 +305,24 @@ function coords(e){
 const box=face.getBoundingClientRect();
 return [(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height];
 }
+const onFace=(x,y)=>x>=.14&&x<=.86&&y>.38&&y<.76;
+let sweep=null;
+function trackRub(e,x,y){
+  if(e.pointerType!=="mouse"||e.buttons||asleep()||cat.dataset.face==="blank"){
+    sweep=null;
+    return;
+  }
+  if(!onFace(x,y))return;
+  // Count only back-and-forth movement, not a single pass across the cat.
+  const now=performance.now();
+  if(!sweep||now-sweep.start>850)sweep={start:now,first:x,last:x,travel:0};
+  sweep.travel+=Math.abs(x-sweep.last);
+  sweep.last=x;
+  if(sweep.travel-Math.abs(x-sweep.first)>.2){
+    sweep=null;
+    react("rub");
+  }
+}
 function tap(x,y){
 if(asleep())return react("wake");
 if(y>=.745&&y<=1&&((x>=.22&&x<=.42)||(x>=.58&&x<=.78)))return react("paw",x>.5);
@@ -310,6 +344,7 @@ if(!e.repeat)react(asleep()?"wake":"paw",e.key==="ArrowRight");
 });
 face.addEventListener("pointerdown",e=>{
 if(!e.isPrimary||e.button!==0||gesture)return;
+sweep=null;
 const [x,y]=coords(e);
 gesture={id:e.pointerId,x,y,last:e.clientX,travel:0,done:false};
 face.setPointerCapture(e.pointerId);
@@ -328,14 +363,15 @@ gesture.last=e.clientX;
 if(gesture.travel>12||Math.abs(gesture.y-y)>.07)clearTimeout(hold);
 if(!gesture.done&&Math.abs(gesture.y-y)>.09&&gesture.travel<18)gesture.done=true;
 if(!gesture.done&&gesture.travel>17){
-gesture.done=gesture.petting=true;
-react("pet");
+gesture.done=true;
+gesture.petting=!onFace(gesture.x,gesture.y)&&!onFace(x,y);
+react(gesture.petting?"pet":"rub");
 }
 if(gesture.petting&&performance.now()-lastHeart>145){
 lastHeart=performance.now();
 if(x>.05&&x<.95&&y>0&&y<1)spark(x,y,"♥");
 }
-}
+}else trackRub(e,x,y);
 if(!reduce.matches&&!asleep()){
 const clamp=n=>Math.min(1,Math.max(-1,n));
 look.style.transform="translate("+clamp(x*2-1)*10+"px,"+clamp(y*2-1)*6+"px)";
@@ -353,7 +389,7 @@ if(x>=0&&x<=1&&y>=0&&y<=1&&Math.abs(y-touch.y)<.18)tap(touch.x,touch.y);
 }
 }
 for(const event of ["pointerup","pointercancel","lostpointercapture"])face.addEventListener(event,endTouch);
-face.addEventListener("pointerleave",resetLook);
+face.addEventListener("pointerleave",()=>{sweep=null;resetLook()});
 face.addEventListener("click",e=>{if(e.detail===0||!window.PointerEvent)tap(.5,.65)});
 pet.addEventListener("click",()=>react("pet"));
 nap.addEventListener("click",()=>react(asleep()?"wake":"sleep"));
